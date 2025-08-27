@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>작품 아카이브 | 이야기 중심 배너</title>
+  <meta name="description" content="이야기와 캐릭터에 집중하는 작가의 작품 아카이브" />
+  <style>
+    /* ===== Base / Reset ===== */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      color: #111;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* Container */
+    .container { width: min(1120px, 92vw); margin-inline: auto; }
+    .section { padding: 64px 0; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,.85); backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid rgba(17,17,17,.08);
+    }
+    .site-header .row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { font-weight: 700; text-decoration: none; color: #111; letter-spacing: .02em; font-size: 1.1rem; }
+    .nav a { color: #222; text-decoration: none; margin-left: 24px; font-weight: 600; opacity: .85; transition: opacity .2s ease; }
+    .nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Hero Banner */
+    .hero { 
+      position: relative; 
+      min-height: 75vh; 
+      display: grid; 
+      place-items: center; 
+      overflow: hidden;
+      background: linear-gradient(135deg, #87CEEB 0%, #4682B4 50%, #228B22 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.4) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(135,206,235,0.8) 0%, rgba(34,139,34,0.9) 100%);
+    }
+
+    .hero-content {
+      position: relative; 
+      color: #fff; 
+      padding: clamp(28px, 5vw, 64px) 0;
+      z-index: 10;
+    }
+
+    .kicker { 
+      letter-spacing: .18em; 
+      text-transform: uppercase; 
+      font-size: .82rem; 
+      opacity: .9; 
+      margin: 0 0 8px; 
+    }
+
+    .hero h1 {
+      margin: 0 0 10px; 
+      font-size: clamp(1.8rem, 2.2rem + 1.2vw, 3rem);
+      line-height: 1.2; 
+      font-weight: 800;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .lead {
+      max-width: 56ch; 
+      font-size: clamp(1rem, .95rem + .4vw, 1.15rem);
+      opacity: .98; 
+      margin: 10px 0 22px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    /* CTA buttons */
+    .btn {
+      display: inline-block; 
+      padding: 12px 18px; 
+      border-radius: 999px;
+      text-decoration: none; 
+      font-weight: 700; 
+      letter-spacing: .01em;
+      transition: transform .08s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+
+    .btn.primary { 
+      background: #fff; 
+      color: #111; 
+      box-shadow: 0 8px 24px rgba(0,0,0,.18); 
+    }
+
+    .btn.primary:hover { 
+      transform: translateY(-1px); 
+      box-shadow: 0 10px 28px rgba(0,0,0,.25); 
+    }
+
+    .btn.ghost { 
+      margin-left: 10px; 
+      border: 2px solid rgba(255,255,255,.9); 
+      color: #fff; 
+    }
+
+    .btn.ghost:hover { 
+      background: rgba(255,255,255,.1); 
+    }
+
+    /* Works Section */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .work-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .work-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: #2c3e50;
+    }
+
+    .work-description {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* About Section */
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    /* Footer */
+    .site-footer { 
+      background: #0c0c0c; 
+      color: #bbb; 
+      padding: 28px 0; 
+    }
+    
+    .site-footer a { 
+      color: #fff; 
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 860px) {
+      .hero { min-height: 70vh; }
+      .lead { max-width: 60ch; }
+    }
+
+    @media (max-width: 520px) {
+      .nav { display: none; }
+      .hero { min-height: 78vh; }
+      .lead { max-width: 100%; }
+      .btn.ghost { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner" aria-label="상단 메뉴">
+    <div class="container row">
+      <a class="brand" href="#">작품 아카이브</a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#works">작품</a>
+        <a href="#about">소개</a>
+        <a href="#contact">연재 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="작가 소개 배너">
+    <div class="container hero-content">
+      <p class="kicker">작가 노트</p>
+      <h1>이야기 중심의 글쓰기</h1>
+      <p class="lead">
+        안녕하세요. 저는 감상과 단편적인 감정 기록보다, 캐릭터와 사건이 만들어내는 이야기에 집중합니다.
+        저는 글 속 인물들이 진짜 사람처럼 살아 움직이는 순간을 가장 좋아합니다.
+        그들의 갈등과 선택, 예상치 못한 표정 하나까지 기록하며 이야기를 만들어갑니다.
+        장면마다 웃고, 때로는 화내고, 끝내 울게 되는 그 과정이 곧 제 글쓰기의 힘이라 믿습니다.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#works">작품 보러가기</a>
+        <a class="btn ghost" href="#about">작가 소개</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="works" class="container section">
+    <h2>작품</h2>
+    <div class="works-grid">
+      <div class="work-card">
+        <h3 class="work-title">연재 소설 제목</h3>
+        <p class="work-description">캐릭터들의 생생한 이야기가 펼쳐지는 장편 소설입니다. 각 인물들의 복잡한 내면과 관계를 섬세하게 그려낸 작품입니다.</p>
+      </div>
+      <div class="work-card">
+        <h3 class="work-title">단편집</h3>
+        <p class="work-description">일상 속 작은 순간들을 포착한 단편들을 모은 작품집입니다. 평범한 사람들의 특별한 이야기들이 담겨 있습니다.</p>
+      </div>
+      <div class="work-card">
+        <h3 class="work-title">연재 중인 작품</h3>
+        <p class="work-description">현재 연재 중인 최신작입니다. 매주 업데이트되는 새로운 챕터를 통해 독자들과 소통하고 있습니다.</p>
+      </div>
+    </div>
+  </main>
+
+  <section id="about" class="container section">
+    <div class="about-content">
+      <h2>소개</h2>
+      <p class="about-text">
+        저는 이야기 속 인물들이 독자에게 진정한 감동을 전할 수 있다고 믿습니다. 
+        단순한 줄거리나 화려한 수사보다는, 등장인물들의 진실한 감정과 성장에 집중합니다.
+        그들이 겪는 갈등과 변화, 그리고 그 과정에서 드러나는 인간다운 모습들을 
+        섬세하게 관찰하고 기록하는 것이 저의 글쓰기 철학입니다.
+      </p>
+      <p class="about-text">
+        독자 여러분이 제 작품 속 인물들과 함께 웃고 울며, 
+        그들의 이야기가 마치 자신의 이야기처럼 느껴지기를 바랍니다.
+      </p>
+    </div>
+  </section>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <p>© 2025 이야기 아카이브 · <a href="mailto:contact@example.com">contact@example.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
